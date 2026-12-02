@@ -16,6 +16,8 @@ heart_data$target <- factor(heart_data$target, levels = c(0, 1), labels = c("No_
 ```
 STEP 2
 ```{r}
+#I put the createDataParition() into the train_index to split it into two parts. I put 80% of it into train_data and the rest of the 20% in test_data.
+#I used set.seed(123) to guarantee the 80% of train_data and 20% of test_data I used will be the same ones that are also used in other codes. 
 set.seed(123)
 train_index <- createDataPartition(heart_data$target, p = 0.80, list = FALSE)
 train_data <- heart_data[train_index, ]
